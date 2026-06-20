@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TaskFlow Pro Analytics</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+.analytics-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+margin-top:30px;
+}
+
+.analytics-card{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+padding:25px;
+border-radius:25px;
+border:1px solid rgba(255,255,255,.1);
+transition:.3s;
+}
+
+.analytics-card:hover{
+transform:translateY(-8px);
+}
+
+.progress-circle{
+width:220px;
+height:220px;
+border-radius:50%;
+margin:auto;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:38px;
+font-weight:700;
+
+background:
+conic-gradient(
+#22c55e 85%,
+rgba(255,255,255,.1) 0
+);
+}
+
+.progress-inner{
+width:170px;
+height:170px;
+border-radius:50%;
+background:#111827;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.chart{
+margin-top:20px;
+}
+
+.bar{
+margin:15px 0;
+}
+
+.bar-title{
+display:flex;
+justify-content:space-between;
+margin-bottom:6px;
+}
+
+.bar-bg{
+height:12px;
+background:rgba(255,255,255,.1);
+border-radius:20px;
+overflow:hidden;
+}
+
+.bar-fill{
+height:100%;
+border-radius:20px;
+background:linear-gradient(
+135deg,
+#06b6d4,
+#8b5cf6
+);
+}
+
+.goal-card{
+text-align:center;
+}
+
+.goal-number{
+font-size:50px;
+font-weight:700;
+margin-top:15px;
+}
+
+.activity{
+margin-top:15px;
+padding:15px;
+background:rgba(255,255,255,.05);
+border-radius:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<div class="logo">
+Task<span>Flow</span>
+</div>
+
+<ul>
+
+<li>
+<a href="index.html">
+<i class="fa-solid fa-house"></i>
+ Dashboard
+</a>
+</li>
+
+<li>
+<a href="tasks.html">
+<i class="fa-solid fa-list-check"></i>
+ Tasks
+</a>
+</li>
+
+<li>
+<a href="calendar.html">
+<i class="fa-solid fa-calendar"></i>
+ Calendar
+</a>
+</li>
+
+<li>
+<a href="analytics.html">
+<i class="fa-solid fa-chart-line"></i>
+ Analytics
+</a>
+</li>
+
+</ul>
+
+</div>
+
+<!-- Main -->
+
+<div class="main">
+
+<div class="hero">
+
+<h1>
+Analytics Dashboard 📊
+</h1>
+
+<p>
+Monitor productivity, track performance and analyze task completion.
+</p>
+
+</div>
+
+<!-- Stats -->
+
+<div class="stats">
+
+<div class="card">
+<h3>Total Tasks</h3>
+<h1>24</h1>
+</div>
+
+<div class="card">
+<h3>Completed</h3>
+<h1>20</h1>
+</div>
+
+<div class="card">
+<h3>Pending</h3>
+<h1>4</h1>
+</div>
+
+<div class="card">
+<h3>Success Rate</h3>
+<h1>85%</h1>
+</div>
+
+</div>
+
+<!-- Analytics Grid -->
+
+<div class="analytics-grid">
+
+<!-- Productivity -->
+
+<div class="analytics-card">
+
+<h2 align="center">
+Completion Rate
+</h2>
+
+<br>
+
+<div class="progress-circle">
+
+<div class="progress-inner">
+
+85%
+
+</div>
+
+</div>
+
+<br>
+
+<p align="center">
+Excellent Productivity Performance
+</p>
+
+</div>
+
+<!-- Weekly Chart -->
+
+<div class="analytics-card">
+
+<h2>
+Weekly Productivity
+</h2>
+
+<div class="chart">
+
+<div class="bar">
+
+<div class="bar-title">
+<span>Monday</span>
+<span>60%</span>
+</div>
+
+<div class="bar-bg">
+<div class="bar-fill"
+style="width:60%">
+</div>
+</div>
+
+</div>
+
+<div class="bar">
+
+<div class="bar-title">
+<span>Tuesday</span>
+<span>75%</span>
+</div>
+
+<div class="bar-bg">
+<div class="bar-fill"
+style="width:75%">
+</div>
+</div>
+
+</div>
+
+<div class="bar">
+
+<div class="bar-title">
+<span>Wednesday</span>
+<span>90%</span>
+</div>
+
+<div class="bar-bg">
+<div class="bar-fill"
+style="width:90%">
+</div>
+</div>
+
+</div>
+
+<div class="bar">
+
+<div class="bar-title">
+<span>Thursday</span>
+<span>80%</span>
+</div>
+
+<div class="bar-bg">
+<div class="bar-fill"
+style="width:80%">
+</div>
+</div>
+
+</div>
+
+<div class="bar">
+
+<div class="bar-title">
+<span>Friday</span>
+<span>95%</span>
+</div>
+
+<div class="bar-bg">
+<div class="bar-fill"
+style="width:95%">
+</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Monthly Goal -->
+
+<div class="analytics-card goal-card">
+
+<h2>
+Monthly Goal
+</h2>
+
+<div class="goal-number">
+30
+</div>
+
+<p>
+Target Tasks Completion
+</p>
+
+<br>
+
+<button class="btn">
+Goal Achieved
+</button>
+
+</div>
+
+<!-- Recent Activity -->
+
+<div class="analytics-card">
+
+<h2>
+Recent Activity
+</h2>
+
+<div class="activity">
+✅ SkillCraft Project Completed
+</div>
+
+<div class="activity">
+📚 Java Assignment Submitted
+</div>
+
+<div class="activity">
+🎯 LinkedIn Portfolio Updated
+</div>
+
+<div class="activity">
+📖 5 DSA Questions Solved
+</div>
+
+</div>
+
+</div>
+
+<!-- Additional Insights -->
+
+<div class="stats">
+
+<div class="card">
+
+<h3>
+Average Completion Time
+</h3>
+
+<h1>
+2.5 Days
+</h1>
+
+</div>
+
+<div class="card">
+
+<h3>
+Most Productive Day
+</h3>
+
+<h1>
+Friday
+</h1>
+
+</div>
+
+<div class="card">
+
+<h3>
+Focus Score
+</h3>
+
+<h1>
+92%
+</h1>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

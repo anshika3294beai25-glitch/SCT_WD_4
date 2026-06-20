@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TaskFlow Pro - Tasks</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<div class="logo">
+Task<span>Flow</span>
+</div>
+
+<ul>
+
+<li>
+<a href="index.html">
+<i class="fa-solid fa-house"></i>
+ Dashboard
+</a>
+</li>
+
+<li>
+<a href="tasks.html">
+<i class="fa-solid fa-list-check"></i>
+ Tasks
+</a>
+</li>
+
+<li>
+<a href="calendar.html">
+<i class="fa-solid fa-calendar"></i>
+ Calendar
+</a>
+</li>
+
+<li>
+<a href="analytics.html">
+<i class="fa-solid fa-chart-line"></i>
+ Analytics
+</a>
+</li>
+
+</ul>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<!-- PAGE HEADER -->
+
+<div class="hero">
+
+<h1>
+Task Management Center ✅
+</h1>
+
+<p>
+Create, organize, edit and manage all your tasks efficiently.
+</p>
+
+</div>
+
+<!-- STATS -->
+
+<div class="stats">
+
+<div class="card">
+<h3>Total Tasks</h3>
+<h1 id="totalTasks">0</h1>
+</div>
+
+<div class="card">
+<h3>Completed</h3>
+<h1 id="completedTasks">0</h1>
+</div>
+
+<div class="card">
+<h3>Pending</h3>
+<h1 id="pendingTasks">0</h1>
+</div>
+
+<div class="card">
+<h3>Productivity</h3>
+<h1 id="productivity">0%</h1>
+</div>
+
+</div>
+
+<!-- SEARCH -->
+
+<div class="search-box">
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search Tasks...">
+
+<select id="filter">
+
+<option value="all">All Tasks</option>
+<option value="pending">Pending</option>
+<option value="completed">Completed</option>
+
+</select>
+
+</div>
+
+<br>
+
+<!-- ADD TASK -->
+
+<div class="card">
+
+<h2>Add New Task</h2>
+
+<br>
+
+<input
+type="text"
+id="taskInput"
+placeholder="Task Title"
+style="
+width:100%;
+padding:15px;
+border:none;
+border-radius:15px;
+margin-bottom:15px;
+">
+
+<input
+type="datetime-local"
+id="taskDate"
+style="
+width:100%;
+padding:15px;
+border:none;
+border-radius:15px;
+margin-bottom:15px;
+">
+
+<select
+id="taskPriority"
+style="
+width:100%;
+padding:15px;
+border:none;
+border-radius:15px;
+margin-bottom:15px;
+">
+
+<option value="High">
+High Priority
+</option>
+
+<option value="Medium">
+Medium Priority
+</option>
+
+<option value="Low">
+Low Priority
+</option>
+
+</select>
+
+<button
+class="btn"
+onclick="addTask()">
+Add Task
+</button>
+
+</div>
+
+<!-- TASK LIST -->
+
+<div
+id="taskList"
+class="task-container">
+</div>
+
+</div>
+
+<script>
+
+let tasks =
+JSON.parse(
+localStorage.getItem("tasks")
+) || [];
+
+function saveTasks(){
+
+localStorage.setItem(
+"tasks",
+JSON.stringify(tasks)
+);
+
+}
+
+function updateStats(){
+
+let total = tasks.length;
+
+let completed =
+tasks.filter(
+task=>task.completed
+).length;
+
+let pending =
+total - completed;
+
+let productivity =
+total===0
+?0:
+Math.round(
+(completed/total)*100
+);
+
+document.getElementById(
+"totalTasks"
+).innerText=total;
+
+document.getElementById(
+"completedTasks"
+).innerText=completed;
+
+document.getElementById(
+"pendingTasks"
+).innerText=pending;
+
+document.getElementById(
+"productivity"
+).innerText=
+productivity+"%";
+
+}
+
+function addTask(){
+
+let title =
+document.getElementById(
+"taskInput"
+).value;
+
+let date =
+document.getElementById(
+"taskDate"
+).value;
+
+let priority =
+document.getElementById(
+"taskPriority"
+).value;
+
+if(title===""){
+alert("Enter Task");
+return;
+}
+
+tasks.push({
+
+title,
+date,
+priority,
+completed:false
+
+});
+
+saveTasks();
+
+renderTasks();
+
+document.getElementById(
+"taskInput"
+).value="";
+
+}
+
+function deleteTask(index){
+
+tasks.splice(index,1);
+
+saveTasks();
+
+renderTasks();
+
+}
+
+function completeTask(index){
+
+tasks[index].completed=
+!tasks[index].completed;
+
+saveTasks();
+
+renderTasks();
+
+}
+
+function editTask(index){
+
+let newTask =
+prompt(
+"Edit Task",
+tasks[index].title
+);
+
+if(newTask){
+
+tasks[index].title=
+newTask;
+
+saveTasks();
+
+renderTasks();
+
+}
+
+}
+
+function renderTasks(){
+
+let taskList =
+document.getElementById(
+"taskList"
+);
+
+taskList.innerHTML="";
+
+let search =
+document.getElementById(
+"searchInput"
+).value.toLowerCase();
+
+let filter =
+document.getElementById(
+"filter"
+).value;
+
+tasks.forEach(
+(task,index)=>{
+
+if(
+!task.title
+.toLowerCase()
+.includes(search)
+){
+return;
+}
+
+if(
+filter==="completed"
+&& !task.completed
+){
+return;
+}
+
+if(
+filter==="pending"
+&& task.completed
+){
+return;
+}
+
+let priorityClass="low";
+
+if(task.priority==="High"){
+priorityClass="high";
+}
+
+if(task.priority==="Medium"){
+priorityClass="medium";
+}
+
+taskList.innerHTML +=
+
+`
+<div class="task-card">
+
+<div class="task-title">
+
+${task.completed
+?"✅":"📌"}
+
+${task.title}
+
+</div>
+
+<div class="priority ${priorityClass}">
+${task.priority} Priority
+</div>
+
+<p style="margin-top:15px;">
+📅 ${task.date || "No Date"}
+</p>
+
+<div class="task-actions">
+
+<button
+class="complete-btn"
+onclick="completeTask(${index})">
+
+${task.completed
+?"Undo"
+:"Complete"}
+
+</button>
+
+<button
+class="edit-btn"
+onclick="editTask(${index})">
+
+Edit
+
+</button>
+
+<button
+class="delete-btn"
+onclick="deleteTask(${index})">
+
+Delete
+
+</button>
+
+</div>
+
+</div>
+`;
+
+});
+
+updateStats();
+
+}
+
+document
+.getElementById(
+"searchInput"
+)
+.addEventListener(
+"keyup",
+renderTasks
+);
+
+document
+.getElementById(
+"filter"
+)
+.addEventListener(
+"change",
+renderTasks
+);
+
+renderTasks();
+
+</script>
+
+</body>
+</html>
